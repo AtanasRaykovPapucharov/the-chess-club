@@ -1,0 +1,37 @@
+const O = (id, eco, side, moves, bg, en, ibg, ien) => ({ id, eco, side, moves: moves.split(' '), name: { bg, en }, idea: { bg: ibg, en: ien } })
+
+/** side: who chooses the opening. moves: SAN main line. Also used as opening books for the bots. */
+export const OPENINGS = [
+O('italian', 'C50', 'w', 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O', 'Италианска партия', 'Italian Game',
+  'Офицерът гледа към f7, а белите бавно готвят d4. Най-добрата първа школа: развитие, рокада, план.', 'The bishop eyes f7 while White slowly prepares d4. The best first school: development, castling, a plan.'),
+O('ruy', 'C84', 'w', 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O', 'Испанска партия', 'Ruy Lopez',
+  'Натиск срещу коня, който пази e5. Дълга и дълбока игра, в която търпението печели.', 'Pressure on the knight that guards e5. A long, deep game where patience wins.'),
+O('scotch', 'C45', 'w', 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7', 'Шотландска партия', 'Scotch Game',
+  'Белите отварят центъра веднага. Живи фигури и ясни планове.', 'White opens the centre at once. Lively pieces and clear plans.'),
+O('vienna', 'C29', 'w', 'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O', 'Виенска партия', 'Vienna Game',
+  'Кон на c3 и после f4: атака, подготвена с една крачка повече.', 'Knight to c3 and then f4: an attack prepared with one extra step.'),
+O('kinggambit', 'C36', 'w', 'e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be6', 'Царски гамбит', "King's Gambit",
+  'Пешка срещу отворена линия и инициатива. Романтика от XIX век; и двата царя рискуват.', 'A pawn for an open file and the initiative. Nineteenth-century romance; both kings take risks.'),
+O('sicilian', 'B90', 'b', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7', 'Сицилианска защита', 'Sicilian Defence',
+  'Черните се борят за d4 с крайна пешка. Несиметрично, остро и най-популярното срещу e4.', 'Black fights for d4 with a wing pawn. Asymmetrical, sharp and the most popular reply to e4.'),
+O('french', 'C18', 'b', 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7', 'Френска защита', 'French Defence',
+  'Здрава верига и контраудар с c5. Цената: белополният офицер стои зад пешките.', 'A solid chain and the counterblow c5. The price: the light-squared bishop is stuck behind the pawns.'),
+O('caro', 'B18', 'b', 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7', 'Защита Каро-Кан', 'Caro-Kann Defence',
+  'Сигурна като френската, но офицерът излиза навън. Любимата на Калин.', 'As safe as the French, but the bishop gets out. Kalin\'s favourite.'),
+O('scandi', 'B01', 'b', 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5', 'Скандинавска защита', 'Scandinavian Defence',
+  'Пряк въпрос в центъра на първия ход. Дамата излиза рано, но има къде да живее.', 'A direct question in the centre on move one. The queen comes out early but has somewhere to live.'),
+O('qgd', 'D37', 'w', 'd4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5', 'Отказан дамски гамбит', "Queen's Gambit Declined",
+  'Белите предлагат пешката c4, за да отвлекат черните от центъра. Класика за търпеливи хора.', 'White offers the c4 pawn to lure Black away from the centre. A classic for patient people.'),
+O('slav', 'D17', 'b', 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4', 'Славянска защита', 'Slav Defence',
+  'Черните подпират d5 с c6 и пазят пътя на офицера си.', 'Black props up d5 with c6 and keeps the road open for the bishop.'),
+O('london', 'D02', 'w', 'd4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6', 'Лондонска система', 'London System',
+  'Едни и същи ходове почти срещу всичко. Малко теория, стабилна позиция.', 'The same moves against almost everything. Little theory, a stable position.'),
+O('kid', 'E97', 'b', 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6', 'Староиндийска защита', "King's Indian Defence",
+  'Черните дават центъра назаем и после го нападат. Белите атакуват отляво, черните срещу царя.', 'Black lends White the centre and then attacks it. White plays on the queenside, Black goes for the king.'),
+O('nimzo', 'E32', 'b', 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5', 'Защита на Нимцович', 'Nimzo-Indian Defence',
+  'Свръзка още на третия ход. Черните разменят офицер, за да държат e4.', 'A pin on move three. Black trades a bishop to keep control of e4.'),
+O('english', 'A20', 'w', 'c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6', 'Английско начало', 'English Opening',
+  'Сицилианска с един ход повече. Гъвкаво начало за хора, които обичат да изчакват.', 'A Sicilian with an extra move. A flexible start for people who like to wait and see.'),
+O('petrov', 'C42', 'b', 'e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6', 'Руска защита', 'Petrov Defence',
+  'Вместо да пазят e5, черните нападат e4. Симетрична и много здрава.', 'Instead of defending e5, Black attacks e4. Symmetrical and very solid.')
+]
