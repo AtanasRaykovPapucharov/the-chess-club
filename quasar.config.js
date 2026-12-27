@@ -2,7 +2,7 @@
 import { defineConfig } from '#q-app'
 
 export default defineConfig(() => ({
-  boot: ['i18n', 'club'],
+  boot: ['gbh', 'i18n', 'club'],
   css: ['app.scss'],
   extras: [], // icons are imported one by one as SVG, fonts come from @fontsource
 

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { DAILY, MISSIONS, RANKS } from '@/data/missions'
 import PUZZLES from '@/data/puzzles.json'
 import { today, dayNumber, seeded, pickSome } from '@/utils/random'
+import { reportEnding } from '../hub.js'
 
 const DAILY_PUZZLE_XP = 30
 
@@ -122,7 +123,7 @@ export const useProgress = defineStore('progress', {
       return false
     },
     reviewed () { this.stats.reviews++; this.addXp(8); this.track('review') },
-    foundEnding (id) { if (!this.endings.includes(id)) { this.endings.push(id); this.addXp(60) } this.track('story') },
+    foundEnding (id) { if (!this.endings.includes(id)) { this.endings.push(id); this.addXp(60); reportEnding(id) } this.track('story') },
     claim (id) {
       const m = this.missions.find(x => x.id === id)
       if (!m?.ready) return
