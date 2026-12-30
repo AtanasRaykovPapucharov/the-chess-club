@@ -3,7 +3,7 @@
     <q-header class="club__top" :class="{ 'lt-md': true }">
       <div class="club__bar">
         <router-link v-if="route.meta.back" :to="route.meta.back" class="iconbtn" :aria-label="t('nav.back')"><q-icon :name="ico.back" /></router-link>
-        <HubBack />
+        <gbh-hub-link></gbh-hub-link>
         <router-link to="/" class="club__brand"><BrandMark :size="30" /><span>The Chess Club</span></router-link>
         <span class="club__sp" />
         <button class="club__lang" type="button" :aria-label="t('nav.language')" @click="settings.toggleLocale()">{{ locale === 'bg' ? 'EN' : 'БГ' }}</button>
@@ -12,7 +12,7 @@
     </q-header>
 
     <aside class="rail gt-sm">
-      <HubBack class="rail__hub" />
+      <gbh-hub-link class="rail__hub"></gbh-hub-link>
       <router-link to="/" class="rail__brand"><BrandMark :size="44" /><span>The Chess<br>Club</span></router-link>
       <nav>
         <router-link v-for="i in items" :key="i.tab" :to="i.to" class="rail__i" :class="{ 'rail__i--on': route.meta.tab === i.tab }">
@@ -40,7 +40,6 @@
 </template>
 
 <script setup>
-import HubBack from '../components/HubBack.vue'
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMeta, useQuasar } from 'quasar'

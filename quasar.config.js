@@ -7,6 +7,10 @@ export default defineConfig(() => ({
   extras: [], // icons are imported one by one as SVG, fonts come from @fontsource
 
   build: {
+    // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+    viteVuePluginOptions: {
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+    },
     // History mode for Vercel. ROUTER_MODE=hash builds a copy that runs from any static folder.
     vueRouterMode: process.env.ROUTER_MODE || 'history',
     publicPath: process.env.PUBLIC_PATH || '/',
